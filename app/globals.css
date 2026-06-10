@@ -1,0 +1,229 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─── Base Reset & Foundation ─── */
+@layer base {
+  *, *::before, *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    scroll-behavior: auto; /* Lenis handles this */
+  }
+
+  body {
+    background-color: #080A07;
+    color: #F0E8D5;
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background-color: rgba(201, 168, 76, 0.3);
+    color: #F5E0A3;
+  }
+
+  /* Scrollbar styling */
+  ::-webkit-scrollbar {
+    width: 3px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #080A07;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, #8B6914, #C9A84C);
+    border-radius: 2px;
+  }
+
+  /* Focus styles for accessibility */
+  :focus-visible {
+    outline: 1px solid #C9A84C;
+    outline-offset: 3px;
+  }
+}
+
+/* ─── Typography Utilities ─── */
+@layer components {
+  .font-display {
+    font-family: var(--font-display), 'Palatino Linotype', serif;
+  }
+
+  .font-body {
+    font-family: var(--font-body), Georgia, serif;
+  }
+
+  .font-sans {
+    font-family: var(--font-sans), system-ui, sans-serif;
+  }
+
+  /* Gold text gradient */
+  .text-gold-gradient {
+    background: linear-gradient(135deg, #8B6914 0%, #C9A84C 40%, #F5E0A3 55%, #C9A84C 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* Emerald text gradient */
+  .text-emerald-gradient {
+    background: linear-gradient(135deg, #2D6A4F 0%, #3A8A60 50%, #2D6A4F 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* Gold border with glow */
+  .border-gold {
+    border: 1px solid rgba(201, 168, 76, 0.3);
+  }
+
+  .border-gold-glow {
+    border: 1px solid rgba(201, 168, 76, 0.5);
+    box-shadow: 0 0 20px rgba(201, 168, 76, 0.1), inset 0 0 20px rgba(201, 168, 76, 0.05);
+  }
+
+  /* Glass card effect */
+  .glass-card {
+    background: rgba(15, 20, 16, 0.7);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(201, 168, 76, 0.12);
+  }
+
+  .glass-card-emerald {
+    background: rgba(26, 58, 42, 0.5);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(45, 106, 79, 0.25);
+  }
+
+  /* Luxury section padding */
+  .section-padding {
+    @apply px-6 md:px-12 lg:px-20 xl:px-28;
+  }
+
+  /* Cinematic overlay */
+  .cinematic-overlay {
+    background: linear-gradient(
+      to bottom,
+      rgba(8, 10, 7, 0.3) 0%,
+      rgba(8, 10, 7, 0.1) 30%,
+      rgba(8, 10, 7, 0.2) 60%,
+      rgba(8, 10, 7, 0.85) 100%
+    );
+  }
+
+  /* Horizontal divider */
+  .divider-gold {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(201, 168, 76, 0.4), transparent);
+  }
+
+  /* Eyebrow label */
+  .eyebrow {
+    @apply font-sans text-caption tracking-[0.2em] uppercase text-gold-rich;
+  }
+
+  /* Luxury button base */
+  .btn-luxury {
+    @apply relative inline-flex items-center justify-center overflow-hidden;
+    @apply font-sans text-[0.7rem] tracking-[0.25em] uppercase;
+    @apply transition-all duration-600 ease-in-out;
+  }
+
+  /* Hover line underline effect */
+  .hover-line {
+    @apply relative;
+  }
+  .hover-line::after {
+    content: '';
+    @apply absolute bottom-0 left-0 w-full h-px;
+    background: linear-gradient(90deg, transparent, #C9A84C, transparent);
+    transform: scaleX(0);
+    transform-origin: center;
+    transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .hover-line:hover::after {
+    transform: scaleX(1);
+  }
+
+  /* Product card hover state */
+  .product-card {
+    @apply relative overflow-hidden cursor-pointer;
+    transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .product-card:hover {
+    transform: translateY(-8px);
+  }
+  .product-card:hover .product-image {
+    transform: scale(1.05);
+  }
+  .product-image {
+    transition: transform 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  /* Parallax container */
+  .parallax-container {
+    overflow: hidden;
+  }
+}
+
+/* ─── Custom Animations ─── */
+@layer utilities {
+  .animation-delay-200 { animation-delay: 200ms; }
+  .animation-delay-400 { animation-delay: 400ms; }
+  .animation-delay-600 { animation-delay: 600ms; }
+  .animation-delay-800 { animation-delay: 800ms; }
+  .animation-delay-1000 { animation-delay: 1000ms; }
+  .animation-delay-1200 { animation-delay: 1200ms; }
+  .animation-delay-1500 { animation-delay: 1500ms; }
+
+  .animate-fade-in-up {
+    animation: fadeUp 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    opacity: 0;
+  }
+
+  /* Reduced motion override */
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+/* ─── Navigation ─── */
+.nav-blur {
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+}
+
+/* ─── Video ─── */
+.hero-video {
+  object-fit: cover;
+  object-position: center center;
+}
+
+/* ─── Cursor ─── */
+@media (pointer: fine) {
+  * {
+    cursor: none;
+  }
+
+  .custom-cursor {
+    pointer-events: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 9999;
+    mix-blend-mode: difference;
+  }
+
+  a, button {
+    cursor: none;
+  }
+}
